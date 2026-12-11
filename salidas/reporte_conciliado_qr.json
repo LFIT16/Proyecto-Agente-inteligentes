@@ -1,0 +1,541 @@
+{
+  "resumen_cruce": {
+    "n_archivos_locales": 10,
+    "excel_qr": "base_datos_qr.xlsx",
+    "locales": [
+      {
+        "archivo": "01_local_centro.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 01 Centro",
+        "terminal_qr": "QR-01-CTR",
+        "tx_banco": 3,
+        "tx_comandas": 3,
+        "banco_cop": 150000,
+        "comandas_cop": 150000,
+        "diferencia_cop": 0,
+        "color_preliminar": "verde",
+        "notas": [],
+        "horas_banco": [
+          "10:15",
+          "12:30",
+          "15:10"
+        ],
+        "horas_comandas": [
+          "10:15",
+          "12:30",
+          "15:10"
+        ]
+      },
+      {
+        "archivo": "02_local_cable.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 02 Cable",
+        "terminal_qr": "QR-02-CBL",
+        "tx_banco": 2,
+        "tx_comandas": 3,
+        "banco_cop": 180000,
+        "comandas_cop": 215000,
+        "diferencia_cop": -35000,
+        "color_preliminar": "rojo",
+        "notas": [
+          "todo cuadrado sin novedad"
+        ],
+        "horas_banco": [
+          "11:00",
+          "14:20"
+        ],
+        "horas_comandas": [
+          "11:00",
+          "14:20",
+          "17:15"
+        ]
+      },
+      {
+        "archivo": "03_local_norte.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 03 Norte",
+        "terminal_qr": "QR-03-NRT",
+        "tx_banco": 3,
+        "tx_comandas": 2,
+        "banco_cop": 220000,
+        "comandas_cop": 180000,
+        "diferencia_cop": 40000,
+        "color_preliminar": "amarillo",
+        "notas": [
+          "Se olvidó digitar comanda mesa 4 por $40 000 cobrada por QR"
+        ],
+        "horas_banco": [
+          "11:20",
+          "12:15",
+          "12:18"
+        ],
+        "horas_comandas": [
+          "11:20",
+          "12:15"
+        ]
+      },
+      {
+        "archivo": "04_local_palermo.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 04 Palermo",
+        "terminal_qr": "QR-04-PLM",
+        "tx_banco": 3,
+        "tx_comandas": 2,
+        "banco_cop": 310000,
+        "comandas_cop": 260000,
+        "diferencia_cop": 50000,
+        "color_preliminar": "amarillo",
+        "notas": [
+          "Cliente pagó dos veces el mismo QR de $50 000 por error"
+        ],
+        "horas_banco": [
+          "13:05",
+          "15:10",
+          "15:11"
+        ],
+        "horas_comandas": [
+          "13:05",
+          "15:10"
+        ]
+      },
+      {
+        "archivo": "05_local_chipre.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 05 Chipre",
+        "terminal_qr": "QR-05-CHP",
+        "tx_banco": 1,
+        "tx_comandas": 2,
+        "banco_cop": 90000,
+        "comandas_cop": 150000,
+        "diferencia_cop": -60000,
+        "color_preliminar": "rojo",
+        "notas": [
+          "A las 13:15 falló nuestro QR y cobramos $60 000 con el QR de Local 06 Milán"
+        ],
+        "horas_banco": [
+          "11:45"
+        ],
+        "horas_comandas": [
+          "11:45",
+          "13:15"
+        ]
+      },
+      {
+        "archivo": "06_local_milan.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 06 Milán",
+        "terminal_qr": "QR-06-MLN",
+        "tx_banco": 3,
+        "tx_comandas": 2,
+        "banco_cop": 230000,
+        "comandas_cop": 170000,
+        "diferencia_cop": 60000,
+        "color_preliminar": "amarillo",
+        "notas": [
+          "Se prestó QR-06-MLN a Local 05 Chipre por $60 000 a las 13:15"
+        ],
+        "horas_banco": [
+          "12:00",
+          "13:15",
+          "13:15"
+        ],
+        "horas_comandas": [
+          "12:00",
+          "13:15"
+        ]
+      },
+      {
+        "archivo": "07_local_estrella.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 07 Estrella",
+        "terminal_qr": "QR-07-EST",
+        "tx_banco": 2,
+        "tx_comandas": 1,
+        "banco_cop": 135000,
+        "comandas_cop": 135000,
+        "diferencia_cop": 0,
+        "color_preliminar": "verde",
+        "notas": [
+          "Cliente dividió pago en dos QR ($85 000 + $50 000)"
+        ],
+        "horas_banco": [
+          "12:40",
+          "12:41"
+        ],
+        "horas_comandas": [
+          "12:40"
+        ]
+      },
+      {
+        "archivo": "08_local_palogrande.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 08 Palogrande",
+        "terminal_qr": "QR-08-PLG",
+        "tx_banco": 2,
+        "tx_comandas": 2,
+        "banco_cop": 112000,
+        "comandas_cop": 121000,
+        "diferencia_cop": -9000,
+        "color_preliminar": "rojo",
+        "notas": [
+          "Error de digitación: se digitó $21 000 en vez de $12 000"
+        ],
+        "horas_banco": [
+          "14:00",
+          "16:05"
+        ],
+        "horas_comandas": [
+          "14:00",
+          "16:05"
+        ]
+      },
+      {
+        "archivo": "09_local_versalles.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 09 Versalles",
+        "terminal_qr": "QR-09-VRS",
+        "tx_banco": 1,
+        "tx_comandas": 2,
+        "banco_cop": 95000,
+        "comandas_cop": 120000,
+        "diferencia_cop": -25000,
+        "color_preliminar": "rojo",
+        "notas": [],
+        "horas_banco": [
+          "11:50"
+        ],
+        "horas_comandas": [
+          "11:50",
+          "14:20"
+        ]
+      },
+      {
+        "archivo": "10_local_san_jorge.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 10 San Jorge",
+        "terminal_qr": "QR-10-SJR",
+        "tx_banco": 2,
+        "tx_comandas": 1,
+        "banco_cop": 120000,
+        "comandas_cop": 75000,
+        "diferencia_cop": 45000,
+        "color_preliminar": "amarillo",
+        "notas": [],
+        "horas_banco": [
+          "10:05",
+          "16:40"
+        ],
+        "horas_comandas": [
+          "10:05"
+        ]
+      }
+    ],
+    "conciliados": [
+      {
+        "archivo": "01_local_centro.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 01 Centro",
+        "terminal_qr": "QR-01-CTR",
+        "tx_banco": 3,
+        "tx_comandas": 3,
+        "banco_cop": 150000,
+        "comandas_cop": 150000,
+        "diferencia_cop": 0,
+        "color_preliminar": "verde",
+        "notas": [],
+        "horas_banco": [
+          "10:15",
+          "12:30",
+          "15:10"
+        ],
+        "horas_comandas": [
+          "10:15",
+          "12:30",
+          "15:10"
+        ]
+      },
+      {
+        "archivo": "07_local_estrella.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 07 Estrella",
+        "terminal_qr": "QR-07-EST",
+        "tx_banco": 2,
+        "tx_comandas": 1,
+        "banco_cop": 135000,
+        "comandas_cop": 135000,
+        "diferencia_cop": 0,
+        "color_preliminar": "verde",
+        "notas": [
+          "Cliente dividió pago en dos QR ($85 000 + $50 000)"
+        ],
+        "horas_banco": [
+          "12:40",
+          "12:41"
+        ],
+        "horas_comandas": [
+          "12:40"
+        ]
+      }
+    ],
+    "descuadres": [
+      {
+        "archivo": "02_local_cable.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 02 Cable",
+        "terminal_qr": "QR-02-CBL",
+        "tx_banco": 2,
+        "tx_comandas": 3,
+        "banco_cop": 180000,
+        "comandas_cop": 215000,
+        "diferencia_cop": -35000,
+        "color_preliminar": "rojo",
+        "notas": [
+          "todo cuadrado sin novedad"
+        ],
+        "horas_banco": [
+          "11:00",
+          "14:20"
+        ],
+        "horas_comandas": [
+          "11:00",
+          "14:20",
+          "17:15"
+        ]
+      },
+      {
+        "archivo": "03_local_norte.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 03 Norte",
+        "terminal_qr": "QR-03-NRT",
+        "tx_banco": 3,
+        "tx_comandas": 2,
+        "banco_cop": 220000,
+        "comandas_cop": 180000,
+        "diferencia_cop": 40000,
+        "color_preliminar": "amarillo",
+        "notas": [
+          "Se olvidó digitar comanda mesa 4 por $40 000 cobrada por QR"
+        ],
+        "horas_banco": [
+          "11:20",
+          "12:15",
+          "12:18"
+        ],
+        "horas_comandas": [
+          "11:20",
+          "12:15"
+        ]
+      },
+      {
+        "archivo": "04_local_palermo.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 04 Palermo",
+        "terminal_qr": "QR-04-PLM",
+        "tx_banco": 3,
+        "tx_comandas": 2,
+        "banco_cop": 310000,
+        "comandas_cop": 260000,
+        "diferencia_cop": 50000,
+        "color_preliminar": "amarillo",
+        "notas": [
+          "Cliente pagó dos veces el mismo QR de $50 000 por error"
+        ],
+        "horas_banco": [
+          "13:05",
+          "15:10",
+          "15:11"
+        ],
+        "horas_comandas": [
+          "13:05",
+          "15:10"
+        ]
+      },
+      {
+        "archivo": "05_local_chipre.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 05 Chipre",
+        "terminal_qr": "QR-05-CHP",
+        "tx_banco": 1,
+        "tx_comandas": 2,
+        "banco_cop": 90000,
+        "comandas_cop": 150000,
+        "diferencia_cop": -60000,
+        "color_preliminar": "rojo",
+        "notas": [
+          "A las 13:15 falló nuestro QR y cobramos $60 000 con el QR de Local 06 Milán"
+        ],
+        "horas_banco": [
+          "11:45"
+        ],
+        "horas_comandas": [
+          "11:45",
+          "13:15"
+        ]
+      },
+      {
+        "archivo": "06_local_milan.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 06 Milán",
+        "terminal_qr": "QR-06-MLN",
+        "tx_banco": 3,
+        "tx_comandas": 2,
+        "banco_cop": 230000,
+        "comandas_cop": 170000,
+        "diferencia_cop": 60000,
+        "color_preliminar": "amarillo",
+        "notas": [
+          "Se prestó QR-06-MLN a Local 05 Chipre por $60 000 a las 13:15"
+        ],
+        "horas_banco": [
+          "12:00",
+          "13:15",
+          "13:15"
+        ],
+        "horas_comandas": [
+          "12:00",
+          "13:15"
+        ]
+      },
+      {
+        "archivo": "08_local_palogrande.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 08 Palogrande",
+        "terminal_qr": "QR-08-PLG",
+        "tx_banco": 2,
+        "tx_comandas": 2,
+        "banco_cop": 112000,
+        "comandas_cop": 121000,
+        "diferencia_cop": -9000,
+        "color_preliminar": "rojo",
+        "notas": [
+          "Error de digitación: se digitó $21 000 en vez de $12 000"
+        ],
+        "horas_banco": [
+          "14:00",
+          "16:05"
+        ],
+        "horas_comandas": [
+          "14:00",
+          "16:05"
+        ]
+      },
+      {
+        "archivo": "09_local_versalles.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 09 Versalles",
+        "terminal_qr": "QR-09-VRS",
+        "tx_banco": 1,
+        "tx_comandas": 2,
+        "banco_cop": 95000,
+        "comandas_cop": 120000,
+        "diferencia_cop": -25000,
+        "color_preliminar": "rojo",
+        "notas": [],
+        "horas_banco": [
+          "11:50"
+        ],
+        "horas_comandas": [
+          "11:50",
+          "14:20"
+        ]
+      },
+      {
+        "archivo": "10_local_san_jorge.xlsx",
+        "fecha": "2026-11-10",
+        "local": "Local 10 San Jorge",
+        "terminal_qr": "QR-10-SJR",
+        "tx_banco": 2,
+        "tx_comandas": 1,
+        "banco_cop": 120000,
+        "comandas_cop": 75000,
+        "diferencia_cop": 45000,
+        "color_preliminar": "amarillo",
+        "notas": [],
+        "horas_banco": [
+          "10:05",
+          "16:40"
+        ],
+        "horas_comandas": [
+          "10:05"
+        ]
+      }
+    ],
+    "cruces_candidatos": [
+      {
+        "fecha": "2026-11-10",
+        "monto_cop": 60000,
+        "local_sobrante": "Local 06 Milán",
+        "terminal_sobrante": "QR-06-MLN",
+        "local_faltante": "Local 05 Chipre",
+        "terminal_faltante": "QR-05-CHP",
+        "horas_coincidentes": [
+          "13:15"
+        ],
+        "notas_sobrante": [
+          "Se prestó QR-06-MLN a Local 05 Chipre por $60 000 a las 13:15"
+        ],
+        "notas_faltante": [
+          "A las 13:15 falló nuestro QR y cobramos $60 000 con el QR de Local 06 Milán"
+        ]
+      }
+    ]
+  },
+  "diagnosticos_agente": [
+    {
+      "local": "Local 02 Cable",
+      "color_alerta": "rojo",
+      "causa": "Banco ($180,000) < Comandas ($215,000) con diferencia de -$35,000 COP, a pesar de que la nota indica todo cuadrado sin novedad.",
+      "accion_recomendada": "notificar_local",
+      "fuente_citada": "Nota de caja del Local 02 Cable y cruce determinista banco vs comandas"
+    },
+    {
+      "local": "Local 03 Norte",
+      "color_alerta": "amarillo",
+      "causa": "Banco ($220,000) > Comandas ($180,000) con diferencia de +$40,000 COP debido a comanda de mesa 4 omitida en el registro.",
+      "accion_recomendada": "escalar_a_auxiliar",
+      "fuente_citada": "Nota de caja Local 03 Norte: Se olvidó digitar comanda mesa 4 por $40 000"
+    },
+    {
+      "local": "Local 04 Palermo",
+      "color_alerta": "amarillo",
+      "causa": "Banco ($310,000) > Comandas ($260,000) con diferencia de +$50,000 COP por cobro duplicado del mismo QR al cliente.",
+      "accion_recomendada": "escalar_a_auxiliar",
+      "fuente_citada": "Nota de caja Local 04 Palermo: Cliente pagó dos veces el mismo QR de $50 000"
+    },
+    {
+      "local": "Local 05 Chipre",
+      "color_alerta": "cruce",
+      "causa": "Banco ($90,000) < Comandas ($150,000) con diferencia de -$60,000 COP compensada con el Local 06 Milán por fallo de terminal QR.",
+      "accion_recomendada": "proponer_ajuste_cruce",
+      "fuente_citada": "Nota de caja Local 05 Chipre y cruce entre locales"
+    },
+    {
+      "local": "Local 06 Milán",
+      "color_alerta": "cruce",
+      "causa": "Banco ($230,000) > Comandas ($170,000) con diferencia de +$60,000 COP compensada con el Local 05 Chipre por préstamo de QR.",
+      "accion_recomendada": "proponer_ajuste_cruce",
+      "fuente_citada": "Nota de caja Local 06 Milán y cruce entre locales"
+    },
+    {
+      "local": "Local 08 Palogrande",
+      "color_alerta": "rojo",
+      "causa": "Banco ($112,000) < Comandas ($121,000) con diferencia de -$9,000 COP por error de digitación en montos.",
+      "accion_recomendada": "notificar_local",
+      "fuente_citada": "Nota de caja Local 08 Palogrande: se digitó $21 000 en vez de $12 000"
+    },
+    {
+      "local": "Local 09 Versalles",
+      "color_alerta": "rojo",
+      "causa": "Banco ($95,000) < Comandas ($120,000) con diferencia de -$25,000 COP sin notas ni justificación registrada.",
+      "accion_recomendada": "notificar_local",
+      "fuente_citada": "Cruce determinista banco vs comandas (sin nota de caja)"
+    },
+    {
+      "local": "Local 10 San Jorge",
+      "color_alerta": "amarillo",
+      "causa": "Banco ($120,000) > Comandas ($75,000) con diferencia de +$45,000 COP sin notas de caja que justifiquen el sobrante.",
+      "accion_recomendada": "escalar_a_auxiliar",
+      "fuente_citada": "Cruce determinista banco vs comandas (sin nota de caja)"
+    }
+  ]
+}

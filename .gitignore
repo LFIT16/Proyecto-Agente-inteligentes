@@ -1,0 +1,19 @@
+# Variables de entorno y secretos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Sesiones temporales de la app web
+salidas/sesiones_web/
+
+# Archivos de IDE / herramientas locales
+.vscode/
+.github/modernize/
+.DS_Store
+Thumbs.db

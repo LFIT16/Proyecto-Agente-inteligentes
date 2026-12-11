@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ConciliaQR — Consola de Conciliación 10 Locales</title>
+<style>
+  :root { --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  [data-theme="dark"] {
+    --bg: #060b16; --bg2: #0f172a; --card: rgba(15, 23, 42, 0.88);
+    --border: rgba(148, 163, 184, 0.22); --text: #f8fafc; --muted: #94a3b8;
+    --accent: #38bdf8; --green: #34d399; --gold: #fbbf24; --red: #fb7185; --purple: #a78bfa;
+    --row-verde: rgba(52, 211, 153, 0.12); --row-amarillo: rgba(251, 191, 36, 0.13);
+    --row-rojo: rgba(251, 113, 133, 0.14); --row-cruce: rgba(56, 189, 248, 0.15);
+    --shadow: 0 18px 40px rgba(0,0,0,0.42);
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9; --bg2: #ffffff; --card: #ffffff;
+    --border: rgba(15, 23, 42, 0.12); --text: #0f172a; --muted: #475569;
+    --accent: #0284c7; --green: #059669; --gold: #d97706; --red: #e11d48; --purple: #7c3aed;
+    --row-verde: #ecfdf5; --row-amarillo: #fffbeb;
+    --row-rojo: #fff1f2; --row-cruce: #eff6ff;
+    --shadow: 0 12px 30px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font); background: var(--bg); color: var(--text);
+    min-height: 100vh; padding: 24px 28px 60px; transition: background .25s, color .25s;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .title-box h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; }
+  .title-box p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .grad {
+    background: linear-gradient(95deg, var(--accent), var(--green), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 14px;
+    cursor: pointer; transition: .18s; display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-green { background: var(--green); color: #052e16; border-color: var(--green); }
+  .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn-gold { background: var(--gold); color: #1c1917; border-color: var(--gold); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  .card h2 { font-size: 18px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+  .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .dropzone {
+    border: 2px dashed var(--border); border-radius: 16px; padding: 22px; text-align: center;
+    cursor: pointer; transition: .2s; background: color-mix(in srgb, var(--accent) 4%, transparent);
+  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .dropzone input { display: none; }
+  .file-list { margin-top: 10px; font-size: 13px; color: var(--green); font-weight: 700; word-break: break-word; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 16px; text-align: center;
+  }
+  .kpi-val { font-size: 28px; font-weight: 900; }
+  .kpi-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; border-radius: 14px; overflow: hidden; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: color-mix(in srgb, var(--accent) 14%, var(--bg2)); color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  tr.verde td { background: var(--row-verde); }
+  tr.amarillo td { background: var(--row-amarillo); }
+  tr.rojo td { background: var(--row-rojo); }
+  tr.cruce td { background: var(--row-cruce); }
+
+  .pill { padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; display: inline-block; }
+  .p-verde { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--green); }
+  .p-amarillo { background: color-mix(in srgb, var(--gold) 24%, transparent); color: var(--gold); }
+  .p-rojo { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--red); }
+  .p-cruce { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
+
+  .hitl-box {
+    border: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--card));
+    border-radius: 18px; padding: 22px; margin-bottom: 20px;
+  }
+  .diag-box {
+    white-space: pre-wrap; font-family: var(--font); font-size: 14.5px; line-height: 1.6;
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+  }
+  .status-line { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 10px; }
+  .err-line { font-size: 14px; font-weight: 700; color: var(--red); margin-top: 10px; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 820px) {
+    .upload-grid, .kpis { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-box">
+      <h1><span class="grad">ConciliaQR</span> · Consola de Conciliación</h1>
+      <p>Sube los 10 Excel de locales + el Excel maestro del banco QR · Python calcula exacto, la IA diagnostica y tú apruebas el informe final</p>
+    </div>
+    <button class="btn" id="themeBtn">☀️ Modo claro</button>
+  </header>
+
+  <!-- PASO 1: CARGA DE EXCEL -->
+  <section class="card">
+    <h2>1️⃣ Cargar archivos Excel de entrada</h2>
+    <div class="upload-grid">
+      <label class="dropzone" id="dzLocales">
+        <input type="file" id="inputLocales" accept=".xlsx" multiple />
+        <div style="font-size:34px;">📂</div>
+        <div style="font-weight:800; font-size:16px; margin-top:6px;">Excel de los 10 Locales (.xlsx)</div>
+        <div style="color:var(--muted); font-size:13px; margin-top:4px;">Haz clic o arrastra hasta 10 archivos aquí</div>
+        <div class="file-list" id="lblLocales">Sin archivos seleccionados</div>
+      </label>
+
+      <label class="dropzone" id="dzQr">
+        <input type="file" id="inputQr" accept=".xlsx" />
+        <div style="font-size:34px;">🏦</div>
+        <div style="font-weight:800; font-size:16px; margin-top:6px;">Excel Base de Datos del Banco QR (.xlsx)</div>
+        <div style="color:var(--muted); font-size:13px; margin-top:4px;">Haz clic o arrastra el archivo maestro QR aquí</div>
+        <div class="file-list" id="lblQr">Sin archivo seleccionado</div>
+      </label>
+    </div>
+
+    <div class="toolbar">
+      <label class="switch">
+        <input type="checkbox" id="chkSoloLectura" />
+        🔒 Ejecutar en modo solo lectura (sin generar Excel final)
+      </label>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" id="btnEjemplo">⚡ Cargar los 10 Excel de ejemplo</button>
+        <button class="btn btn-primary" id="btnCruzar">🐍 Cruzar Excel subidos</button>
+      </div>
+    </div>
+    <div id="msgPaso1" class="status-line"></div>
+  </section>
+
+  <!-- PASO 2: RESULTADO CRUCE DETERMINISTA PYTHON -->
+  <section class="card hidden" id="secCruce">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <h2 style="margin:0;">2️⃣ Cruce Determinista en Python (0 tokens · 100 % exactitud)</h2>
+      <button class="btn btn-gold" id="btnInvestigar">🤖 Investigar descuadres con ConciliaQR (Gemini + BM25)</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" id="kTotal" style="color:var(--accent);">0</div><div class="kpi-lbl">Locales leídos</div></div>
+      <div class="kpi"><div class="kpi-val" id="kOk" style="color:var(--green);">0</div><div class="kpi-lbl">Conciliados ($0)</div></div>
+      <div class="kpi"><div class="kpi-val" id="kDesc" style="color:var(--red);">0</div><div class="kpi-lbl">Con descuadre</div></div>
+      <div class="kpi"><div class="kpi-val" id="kCruces" style="color:var(--gold);">0</div><div class="kpi-lbl">Cruces entre locales</div></div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo</th><th>Local</th><th>Terminal</th><th>Banco (COP)</th><th>Comandas (COP)</th><th>Diferencia</th><th>Estado</th><th>Nota de caja</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyLocales"></tbody>
+      </table>
+    </div>
+    <div id="msgPaso2" class="status-line"></div>
+  </section>
+
+  <!-- PAUSA HUMANA (HUMAN-IN-THE-LOOP) -->
+  <section class="hitl-box hidden" id="secHitl">
+    <h2 style="color:var(--gold);">✋ Pausa de Aprobación Humana (HumanInTheLoopMiddleware)</h2>
+    <p style="margin-bottom:12px; font-size:15px;">
+      El agente terminó la investigación y solicita permiso para ejecutar <code>generar_excel_conciliado_y_alertas</code>.<br/>
+      <strong>Escrituras ejecutadas hasta este momento: 0.</strong> Revisa y decide si autorizas generar el informe Excel final:
+    </p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="btn btn-green" id="btnApprove">✅ Aprobar y generar Excel final</button>
+      <button class="btn btn-red" id="btnReject">🛑 Rechazar (0 escrituras)</button>
+    </div>
+    <div id="msgHitl" class="status-line"></div>
+  </section>
+
+  <!-- PASO 3: INFORME FINAL Y DESCARGA -->
+  <section class="card hidden" id="secFinal">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+      <h2 style="margin:0;">3️⃣ Diagnóstico e Informe Final</h2>
+      <div id="boxDescargas" class="hidden" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-green" id="dlExcel" href="#">📥 Descargar Excel Conciliado (.xlsx)</a>
+        <a class="btn" id="dlJson" href="#">📄 Descargar JSON (.json)</a>
+      </div>
+    </div>
+    <div id="lblMetricas" style="font-size:13.5px; color:var(--muted); font-weight:700; margin-bottom:12px;"></div>
+    <div class="diag-box" id="diagBox"></div>
+  </section>
+</div>
+
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('conciliaqr_ui_theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  }
+  setTheme(localStorage.getItem('conciliaqr_ui_theme') || 'dark');
+  themeBtn.onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+  let sessionId = null;
+  const inputLocales = document.getElementById('inputLocales');
+  const inputQr = document.getElementById('inputQr');
+  const lblLocales = document.getElementById('lblLocales');
+  const lblQr = document.getElementById('lblQr');
+
+  inputLocales.onchange = () => {
+    const n = inputLocales.files.length;
+    lblLocales.textContent = n ? `✅ ${n} archivo(s) seleccionado(s)` : 'Sin archivos seleccionados';
+  };
+  inputQr.onchange = () => {
+    lblQr.textContent = inputQr.files.length ? `✅ ${inputQr.files[0].name}` : 'Sin archivo seleccionado';
+  };
+
+  function setupDrop(el, input, isMulti) {
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag'); });
+    el.addEventListener('dragleave', () => el.classList.remove('drag'));
+    el.addEventListener('drop', e => {
+      e.preventDefault(); el.classList.remove('drag');
+      const dt = new DataTransfer();
+      Array.from(e.dataTransfer.files).slice(0, isMulti ? 20 : 1).forEach(f => dt.items.add(f));
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change'));
+    });
+  }
+  setupDrop(document.getElementById('dzLocales'), inputLocales, true);
+  setupDrop(document.getElementById('dzQr'), inputQr, false);
+
+  const fmt = n => '$' + Number(n).toLocaleString('es-CO');
+
+  async function ejecutarCruce(usarEjemplo) {
+    const msg1 = document.getElementById('msgPaso1');
+    msg1.className = 'status-line';
+    msg1.textContent = '⏳ Leyendo los archivos Excel y calculando diferencias en Python...';
+    document.getElementById('secHitl').classList.add('hidden');
+    document.getElementById('secFinal').classList.add('hidden');
+
+    const fd = new FormData();
+    fd.append('usar_ejemplo', usarEjemplo ? 'true' : 'false');
+    fd.append('solo_lectura', document.getElementById('chkSoloLectura').checked ? 'true' : 'false');
+    if (!usarEjemplo) {
+      if (!inputLocales.files.length || !inputQr.files.length) {
+        msg1.className = 'err-line';
+        msg1.textContent = '❌ Selecciona los Excel de los locales y el Excel del banco QR (o usa "Cargar los 10 Excel de ejemplo").';
+        return;
+      }
+      Array.from(inputLocales.files).forEach(f => fd.append('locales', f));
+      fd.append('excel_qr', inputQr.files[0]);
+    }
+
+    const res = await fetch('/api/cruzar', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) {
+      msg1.className = 'err-line';
+      msg1.textContent = '❌ ' + (data.error || 'Error al cruzar');
+      return;
+    }
+
+    sessionId = data.session_id;
+    const c = data.cruce;
+    msg1.textContent = `✅ Cruce completado en ${data.latencia_python_s} s (0 tokens): ${c.n_archivos_locales} locales vs ${c.excel_qr}.`;
+
+    document.getElementById('kTotal').textContent = c.locales.length;
+    document.getElementById('kOk').textContent = c.conciliados.length;
+    document.getElementById('kDesc').textContent = c.descuadres.length;
+    document.getElementById('kCruces').textContent = c.cruces_candidatos.length;
+
+    const crucesSet = new Set();
+    c.cruces_candidatos.forEach(x => { crucesSet.add(x.local_sobrante); crucesSet.add(x.local_faltante); });
+
+    const tb = document.getElementById('tbodyLocales');
+    tb.innerHTML = c.locales.map(r => {
+      const cls = crucesSet.has(r.local) ? 'cruce' : r.color_preliminar;
+      const lbl = cls === 'verde' ? 'CONCILIADO' : (cls === 'cruce' ? 'POSIBLE CRUCE' : cls.toUpperCase());
+      const difTxt = (r.diferencia_cop > 0 ? '+' : '') + fmt(r.diferencia_cop);
+      return `<tr class="${cls}">
+        <td>${r.archivo}</td>
+        <td><strong>${r.local}</strong></td>
+        <td><code>${r.terminal_qr}</code></td>
+        <td>${fmt(r.banco_cop)}</td>
+        <td>${fmt(r.comandas_cop)}</td>
+        <td><strong>${difTxt}</strong></td>
+        <td><span class="pill p-${cls}">${lbl}</span></td>
+        <td>${r.notas.join(' | ') || '<span style="color:var(--muted);">—</span>'}</td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('secCruce').classList.remove('hidden');
+    document.getElementById('msgPaso2').textContent = '';
+  }
+
+  document.getElementById('btnEjemplo').onclick = () => ejecutarCruce(true);
+  document.getElementById('btnCruzar').onclick = () => ejecutarCruce(false);
+
+  document.getElementById('btnInvestigar').onclick = async () => {
+    if (!sessionId) return;
+    const btn = document.getElementById('btnInvestigar');
+    const msg2 = document.getElementById('msgPaso2');
+    btn.disabled = true;
+    msg2.className = 'status-line';
+    msg2.textContent = '🤖 Investigando los descuadres con Gemini Flash-Lite + BM25 + Guardrails... (unos 8–12 segundos)';
+
+    const res = await fetch(`/api/investigar/${sessionId}`, { method: 'POST' });
+    const data = await res.json();
+    btn.disabled = false;
+
+    if (!res.ok) {
+      msg2.className = 'err-line';
+      msg2.textContent = '❌ ' + (data.error || 'Error en el agente');
+      return;
+    }
+
+    if (data.estado === 'pausa_hitl') {
+      msg2.textContent = `⏸️ Agente en pausa esperando aprobación humana (${data.metricas.latencia_s} s · USD ${data.metricas.costo_usd}).`;
+      document.getElementById('secHitl').classList.remove('hidden');
+      document.getElementById('msgHitl').textContent = '';
+      document.getElementById('secHitl').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      mostrarFinal(data);
+    }
+  };
+
+  async function enviarDecision(dec) {
+    const msgH = document.getElementById('msgHitl');
+    document.getElementById('btnApprove').disabled = true;
+    document.getElementById('btnReject').disabled = true;
+    msgH.textContent = dec === 'approve'
+      ? '⏳ Aprobación enviada: generando Excel conciliado con colores...'
+      : '⏳ Rechazo enviado: cancelando escritura de forma segura...';
+
+    const res = await fetch(`/api/decidir/${sessionId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision: dec }),
+    });
+    const data = await res.json();
+    document.getElementById('btnApprove').disabled = false;
+    document.getElementById('btnReject').disabled = false;
+
+    if (!res.ok) {
+      msgH.className = 'err-line';
+      msgH.textContent = '❌ ' + (data.error || 'Error al decidir');
+      return;
+    }
+    document.getElementById('secHitl').classList.add('hidden');
+    mostrarFinal(data);
+  }
+
+  document.getElementById('btnApprove').onclick = () => enviarDecision('approve');
+  document.getElementById('btnReject').onclick = () => enviarDecision('reject');
+
+  function mostrarFinal(data) {
+    const m = data.metricas;
+    document.getElementById('lblMetricas').textContent =
+      `📊 ${m.llamadas_herramientas} herramientas · ${m.tokens_entrada.toLocaleString()} tokens in / ${m.tokens_salida.toLocaleString()} tokens out · Costo: USD ${m.costo_usd} · Tiempo total: ${m.latencia_s} s`;
+    document.getElementById('diagBox').textContent = data.diagnostico || '(Sin texto)';
+
+    const boxDl = document.getElementById('boxDescargas');
+    if (data.archivo_listo) {
+      document.getElementById('dlExcel').href = `/api/descargar/${sessionId}/excel`;
+      document.getElementById('dlJson').href = `/api/descargar/${sessionId}/json`;
+      boxDl.classList.remove('hidden');
+    } else {
+      boxDl.classList.add('hidden');
+    }
+    document.getElementById('secFinal').classList.remove('hidden');
+    document.getElementById('secFinal').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
